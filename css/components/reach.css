@@ -1,0 +1,299 @@
+/* ==========================================================================
+   Seção: Alcance e Audiência (Foco em Retorno de Mídia para Marcas)
+   ========================================================================== */
+
+.alcance {
+  padding-block: var(--esp-64) var(--esp-96);
+  background-color: var(--cor-pista);
+  color: var(--cor-papel);
+  border-top: 1px solid var(--cor-papel-sutil);
+  scroll-margin-top: calc(var(--altura-cabecalho) + 3px);
+}
+
+.alcance__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-12);
+  padding-bottom: var(--esp-32);
+  border-bottom: 1px solid var(--cor-papel-sutil);
+}
+
+.alcance__kicker {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-ouro);
+}
+
+.alcance__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--tam-h2);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--cor-papel);
+}
+
+.alcance__ligacao {
+  font-size: var(--tam-subtitulo);
+  line-height: 1.45;
+  color: var(--cor-papel-suave);
+  max-width: 58ch;
+}
+
+/* Cards de números principais */
+.alcance__metricas {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-16);
+  margin-top: var(--esp-32);
+}
+
+.metrica-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--esp-16);
+  padding: var(--esp-24);
+  background-color: var(--cor-pista-elevada);
+  border: 1px solid var(--cor-papel-sutil);
+  border-top: 3px solid var(--cor-ouro);
+  border-radius: var(--raio-quadro);
+}
+
+.metrica-card__rotulo {
+  font-size: var(--tam-pequeno);
+  font-weight: 500;
+  color: var(--cor-papel-suave);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.metrica-card__valor {
+  font-family: var(--fonte-display);
+  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.metrica-card__fonte {
+  padding-top: var(--esp-12);
+  border-top: 1px solid var(--cor-papel-sutil);
+  font-size: var(--tam-micro);
+  color: var(--cor-papel-suave);
+}
+
+/* Barra progressiva de entrada */
+.alcance__barra-progresso {
+  height: 3px;
+  margin-top: var(--esp-24);
+  background-color: var(--cor-papel-sutil);
+  overflow: hidden;
+}
+
+.alcance__barra-preenchimento {
+  width: 100%;
+  height: 100%;
+  background-color: var(--cor-ouro);
+  transform-origin: left center;
+}
+
+/* Barra de outras redes e link oficial */
+.alcance__outras-redes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-12);
+  margin-top: var(--esp-16);
+  padding: var(--esp-16) var(--esp-24);
+  background-color: var(--cor-pista-elevada);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-quadro);
+  font-size: var(--tam-pequeno);
+}
+
+.alcance__outras-redes-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-8);
+  color: var(--cor-papel-suave);
+}
+
+.alcance__ig-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-8);
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--cor-ouro);
+}
+
+.alcance__ig-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Perfil da audiência + Mini galeria de prints */
+.alcance__detalhes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-24);
+  margin-top: var(--esp-32);
+}
+
+.audiencia-box {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--esp-24);
+  padding: var(--esp-24);
+  background-color: var(--cor-pista-elevada);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-quadro);
+}
+
+.audiencia-box__titulo {
+  font-family: var(--fonte-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.audiencia-box__lista {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-16);
+}
+
+.audiencia-box__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  padding-bottom: var(--esp-12);
+  border-bottom: 1px solid var(--cor-papel-sutil);
+}
+
+.audiencia-box__item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.audiencia-box__chave {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-papel-suave);
+}
+
+.audiencia-box__fonte {
+  font-size: var(--tam-micro);
+  color: var(--cor-papel-suave);
+}
+
+/* Mini galeria de prints (4 slots) */
+.galeria-prints {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-16);
+  padding: var(--esp-24);
+  background-color: var(--cor-pista-elevada);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-quadro);
+}
+
+.galeria-prints__cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-8);
+}
+
+.galeria-prints__titulo {
+  font-family: var(--fonte-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.galeria-prints__sub {
+  font-size: var(--tam-micro);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--cor-papel-suave);
+}
+
+.galeria-prints__grade {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--esp-12);
+}
+
+.print-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--esp-12);
+  aspect-ratio: 4 / 5;
+  padding: var(--esp-16);
+  border: 1px dashed rgba(232, 185, 35, 0.55);
+  border-radius: var(--raio-controle);
+  background-color: var(--cor-pista);
+}
+
+.print-slot__indice {
+  font-family: var(--fonte-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-ouro);
+}
+
+.print-slot__texto {
+  font-size: var(--tam-micro);
+  color: var(--cor-papel-suave);
+}
+
+@media (min-width: 640px) {
+  .alcance__metricas {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .audiencia-box__lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .audiencia-box__item {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .galeria-prints__grade {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .alcance {
+    padding-block: var(--esp-96) var(--esp-128);
+  }
+
+  .alcance__metricas {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .alcance__detalhes {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  .audiencia-box__lista {
+    grid-template-columns: 1fr;
+  }
+}

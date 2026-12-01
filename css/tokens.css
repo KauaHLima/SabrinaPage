@@ -1,0 +1,62 @@
+/* ==========================================================================
+   Design Tokens: Paleta de 3 cores (Preto Pista, Papel Giz, Ouro Praia)
+   Escala fixa de espaçamento (4px a 128px) e tipografia condensada editorial
+   ========================================================================== */
+
+:root {
+  /* Paleta estrita (3 cores) */
+  --cor-pista: #0c0d10;
+  --cor-papel: #f4f1ea;
+  --cor-ouro: #e8b923;
+
+  /* Derivados tonais sem sair das 3 cores */
+  --cor-pista-elevada: #14161b;
+  --cor-papel-suave: rgba(244, 241, 234, 0.74);
+  --cor-papel-sutil: rgba(244, 241, 234, 0.16);
+  --cor-ouro-suave: rgba(232, 185, 35, 0.14);
+  --cor-ouro-hover: #f2c944;
+
+  /* Tipografia (máximo de 2 famílias) */
+  --fonte-display: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+  --fonte-texto: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Escala tipográfica fluida */
+  --tam-micro: 0.75rem;
+  --tam-pequeno: 0.875rem;
+  --tam-corpo: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --tam-subtitulo: clamp(1.125rem, 1rem + 0.55vw, 1.375rem);
+  --tam-h2: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  --tam-h1: clamp(3.25rem, 2.1rem + 6vw, 7.25rem);
+  --tam-placar: clamp(2.5rem, 1.7rem + 3.4vw, 4.5rem);
+
+  /* Escala fixa de espaçamento */
+  --esp-4: 0.25rem;
+  --esp-8: 0.5rem;
+  --esp-12: 0.75rem;
+  --esp-16: 1rem;
+  --esp-24: 1.5rem;
+  --esp-32: 2rem;
+  --esp-48: 3rem;
+  --esp-64: 4rem;
+  --esp-96: 6rem;
+  --esp-128: 8rem;
+
+  /* Raios consistentes (estética técnica de pista) */
+  --raio-controle: 4px;
+  --raio-quadro: 8px;
+
+  /* Layout */
+  --largura-max: 1280px;
+  --altura-cabecalho: 72px;
+
+  /* Movimento (Motion Design System) */
+  --duracao-rapida: 0.3s;
+  --duracao-media: 0.6s;
+  --duracao-lenta: 1s;
+  --duracao-curta: var(--duracao-rapida);
+  --ease-entrada: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-transicao: cubic-bezier(0.65, 0, 0.35, 1);
+  --curva-padrao: var(--ease-entrada);
+  --deslocamento-sutil: 20px;
+  --deslocamento-medio: 36px;
+}

@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Seção Final: Contato Comercial + Botão Flutuante WhatsApp
+   ========================================================================== */
+
+.contato {
+  padding-block: var(--esp-64) var(--esp-96);
+  background-color: var(--cor-pista);
+  color: var(--cor-papel);
+  border-top: 1px solid var(--cor-papel-sutil);
+  scroll-margin-top: calc(var(--altura-cabecalho) + 3px);
+}
+
+.contato__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-32);
+  align-items: start;
+}
+
+.contato__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-24);
+}
+
+.contato__kicker {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-ouro);
+}
+
+.contato__titulo {
+  margin-top: var(--esp-8);
+  font-family: var(--fonte-display);
+  font-size: clamp(2.5rem, 1.8rem + 3.6vw, 4.75rem);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--cor-papel);
+}
+
+.contato__linha-mask {
+  display: block;
+  overflow: hidden;
+}
+
+.contato__linha-texto {
+  display: block;
+}
+
+.contato__subtitulo {
+  font-size: var(--tam-subtitulo);
+  color: var(--cor-papel-suave);
+  max-width: 44ch;
+}
+
+.contato__canais {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-12);
+  padding-top: var(--esp-16);
+  border-top: 1px solid var(--cor-papel-sutil);
+}
+
+.contato__canal-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-8);
+  font-size: var(--tam-pequeno);
+}
+
+.contato__canal-rotulo {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: var(--tam-micro);
+  color: var(--cor-papel-suave);
+}
+
+.contato__canal-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--cor-ouro);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contato__mediakit-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-8);
+}
+
+.contato__mediakit-btn {
+  border-color: var(--cor-papel-sutil);
+  color: var(--cor-papel);
+}
+
+.contato__mediakit-btn:hover {
+  background-color: var(--cor-ouro);
+  color: var(--cor-pista);
+  border-color: var(--cor-ouro);
+}
+
+.contato__mediakit-aviso {
+  font-size: var(--tam-pequeno);
+  color: var(--cor-ouro);
+  font-weight: 500;
+}
+
+/* Formulário comercial */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-16);
+  padding: var(--esp-24);
+  background-color: var(--cor-pista-elevada);
+  color: var(--cor-papel);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-quadro);
+  border-top: 3px solid var(--cor-ouro);
+}
+
+.formulario__aviso-cota {
+  padding: var(--esp-8) var(--esp-12);
+  background-color: var(--cor-ouro-suave);
+  border: 1px solid var(--cor-ouro);
+  border-radius: var(--raio-controle);
+  color: var(--cor-ouro);
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+}
+
+.formulario__dupla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-16);
+}
+
+.formulario__campo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.formulario__rotulo {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-papel-suave);
+  transition: color var(--duracao-rapida) var(--ease-entrada),
+    transform var(--duracao-rapida) var(--ease-entrada);
+  transform-origin: left center;
+}
+
+.campo--focado .formulario__rotulo,
+.campo--preenchido .formulario__rotulo {
+  color: var(--cor-ouro);
+  transform: translateY(-2px) scale(0.96);
+}
+
+.formulario__input,
+.formulario__select,
+.formulario__textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: var(--esp-12);
+  background-color: var(--cor-pista-elevada);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-controle);
+  color: var(--cor-papel);
+  /* 16px no mínimo evita zoom automático no iPhone */
+  font-size: 1rem;
+}
+
+.formulario__input:focus,
+.formulario__select:focus,
+.formulario__textarea:focus {
+  outline: 2px solid var(--cor-ouro);
+  outline-offset: 1px;
+  border-color: var(--cor-ouro);
+}
+
+.formulario__textarea {
+  min-height: 112px;
+  resize: vertical;
+}
+
+.formulario__erro-campo {
+  font-size: var(--tam-micro);
+  color: var(--cor-ouro);
+  min-height: 1em;
+}
+
+.formulario__consentimento {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-8);
+  font-size: var(--tam-pequeno);
+  color: var(--cor-papel-suave);
+}
+
+.formulario__consentimento input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--cor-ouro);
+  flex-shrink: 0;
+}
+
+.formulario__consentimento a {
+  color: var(--cor-ouro);
+}
+
+/* Campo isca anti-spam invisível para humanos */
+.formulario__isca {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.formulario__enviar {
+  width: 100%;
+}
+
+.formulario__status {
+  padding: var(--esp-12);
+  border-radius: var(--raio-controle);
+  font-size: var(--tam-pequeno);
+  font-weight: 500;
+}
+
+.formulario__status--sucesso {
+  background-color: rgba(232, 185, 35, 0.16);
+  border: 1px solid var(--cor-ouro);
+  color: var(--cor-ouro);
+}
+
+.formulario__status--erro {
+  background-color: rgba(244, 241, 234, 0.1);
+  border: 1px solid var(--cor-papel);
+  color: var(--cor-papel);
+}
+
+/* Botão flutuante de WhatsApp (some quando #contato ou footer aparecem) */
+.whatsapp-flutuante {
+  position: fixed;
+  right: var(--esp-16);
+  bottom: var(--esp-16);
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-8);
+  min-height: 48px;
+  padding: var(--esp-12) var(--esp-16);
+  background-color: var(--cor-ouro);
+  color: var(--cor-pista);
+  border: 2px solid var(--cor-pista);
+  border-radius: var(--raio-controle);
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(12, 13, 16, 0.35);
+  transition: opacity var(--duracao-curta) var(--curva-padrao),
+    transform var(--duracao-curta) var(--curva-padrao);
+}
+
+.whatsapp-flutuante:hover {
+  background-color: var(--cor-ouro-hover);
+  transform: translateY(-2px);
+}
+
+.whatsapp-flutuante svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.whatsapp-flutuante.esta-oculto {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+@media (min-width: 640px) {
+  .formulario__dupla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .contato {
+    padding-block: var(--esp-96) var(--esp-128);
+  }
+
+  .contato__grade {
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: var(--esp-64);
+  }
+
+  .formulario {
+    padding: var(--esp-32);
+  }
+}

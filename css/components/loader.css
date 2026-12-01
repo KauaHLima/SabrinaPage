@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Loader de Entrada (Tema de Largada: 0:00.00 -> 2:02.86 + Cortina clip-path)
+   ========================================================================== */
+
+.loader-largada {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: var(--esp-24);
+  background-color: var(--cor-pista);
+  color: var(--cor-papel);
+  clip-path: inset(0 0 0 0);
+  will-change: clip-path;
+}
+
+.loader-largada[hidden] {
+  display: none;
+}
+
+.loader-largada__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-12);
+}
+
+.loader-largada__marca {
+  font-family: var(--fonte-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-papel-suave);
+}
+
+.loader-largada__pular {
+  min-height: 44px;
+  padding: var(--esp-8) var(--esp-16);
+  background-color: transparent;
+  color: var(--cor-papel);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-controle);
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--duracao-rapida) var(--ease-entrada),
+    color var(--duracao-rapida) var(--ease-entrada);
+}
+
+.loader-largada__pular:hover {
+  border-color: var(--cor-ouro);
+  color: var(--cor-ouro);
+}
+
+.loader-largada__centro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-12);
+  margin-block: auto;
+}
+
+.loader-largada__etiqueta {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-ouro);
+}
+
+.loader-largada__cronometro {
+  font-family: var(--fonte-display);
+  font-size: clamp(4rem, 2.5rem + 10vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cor-papel);
+}
+
+.loader-largada__cronometro.travado {
+  color: var(--cor-ouro);
+}
+
+.loader-largada__trilho {
+  width: 100%;
+  height: 3px;
+  background-color: var(--cor-papel-sutil);
+  overflow: hidden;
+}
+
+.loader-largada__progresso {
+  width: 100%;
+  height: 100%;
+  background-color: var(--cor-ouro);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (min-width: 768px) {
+  .loader-largada {
+    padding: var(--esp-32) var(--esp-48);
+  }
+}

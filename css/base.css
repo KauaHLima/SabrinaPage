@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Base & Acessibilidade (Mobile-first)
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scroll-behavior: smooth;
+  background-color: var(--cor-pista);
+  color: var(--cor-papel);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-corpo);
+  line-height: 1.55;
+  background-color: var(--cor-pista);
+  color: var(--cor-papel);
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Foco visível de alto contraste para teclado */
+:focus-visible {
+  outline: 2px solid var(--cor-ouro);
+  outline-offset: 3px;
+}
+
+/* Link de acessibilidade para pular direto ao conteúdo */
+.pular-conteudo {
+  position: absolute;
+  top: -120px;
+  left: var(--esp-16);
+  z-index: 200;
+  padding: var(--esp-12) var(--esp-16);
+  background-color: var(--cor-ouro);
+  color: var(--cor-pista);
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: var(--raio-controle);
+}
+
+.pular-conteudo:focus {
+  top: var(--esp-16);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--largura-max);
+  margin-inline: auto;
+  padding-inline: var(--esp-16);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--esp-32);
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding-left: 96px;
+  }
+}
+
+/* Botões padrão (mínimo 44px de altura para toque) com preenchimento no hover */
+.botao-principal {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-8);
+  min-height: 48px;
+  padding: var(--esp-12) var(--esp-24);
+  background-color: var(--cor-ouro);
+  color: var(--cor-pista);
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid var(--cor-ouro);
+  border-radius: var(--raio-controle);
+  cursor: pointer;
+  transition: color var(--duracao-rapida) var(--ease-entrada),
+    border-color var(--duracao-rapida) var(--ease-entrada);
+}
+
+.botao-principal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--cor-papel);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--duracao-rapida) var(--ease-transicao);
+}
+
+.botao-principal:hover {
+  color: var(--cor-pista);
+  border-color: var(--cor-papel);
+}
+
+.botao-principal:hover::before {
+  transform: scaleX(1);
+}
+
+/* Cursor personalizado (apenas desktop com ponteiro fino) */
+.cursor-pista {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 250;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background-color: var(--cor-ouro);
+  color: var(--cor-pista);
+  font-family: var(--fonte-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: width var(--duracao-rapida) var(--ease-entrada),
+    height var(--duracao-rapida) var(--ease-entrada),
+    background-color var(--duracao-rapida) var(--ease-entrada),
+    opacity var(--duracao-rapida) var(--ease-entrada);
+  opacity: 0;
+}
+
+.cursor-pista.ativo {
+  display: flex;
+  opacity: 1;
+}
+
+.cursor-pista.cursor-pista--link {
+  width: 36px;
+  height: 36px;
+  background-color: rgba(232, 185, 35, 0.28);
+  border: 1px solid var(--cor-ouro);
+}
+
+.cursor-pista.cursor-pista--ver {
+  width: 56px;
+  height: 56px;
+  background-color: var(--cor-ouro);
+  color: var(--cor-pista);
+}
+
+.botao-secundario {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-8);
+  min-height: 48px;
+  padding: var(--esp-12) var(--esp-24);
+  background-color: transparent;
+  color: var(--cor-papel);
+  font-size: var(--tam-pequeno);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-controle);
+  transition: border-color var(--duracao-curta) var(--curva-padrao),
+    color var(--duracao-curta) var(--curva-padrao);
+}
+
+.botao-secundario:hover {
+  border-color: var(--cor-ouro);
+  color: var(--cor-ouro);
+}
+
+/* Marcador visível para dados pendentes */
+.dado-pendente {
+  display: inline-block;
+  padding: 2px var(--esp-8);
+  font-family: var(--fonte-texto);
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-ouro);
+  background-color: var(--cor-ouro-suave);
+  border: 1px dashed var(--cor-ouro);
+  border-radius: var(--raio-controle);
+}
+
+/* Placeholder estrutural da base antes da criação das seções */
+.base-conteudo {
+  padding-top: calc(var(--altura-cabecalho) + 3px);
+}
+
+.secao-base {
+  display: flex;
+  align-items: center;
+  min-height: 68vh;
+  min-height: 68svh;
+  padding-block: var(--esp-64);
+  border-bottom: 1px solid var(--cor-papel-sutil);
+  scroll-margin-top: calc(var(--altura-cabecalho) + 3px);
+}
+
+.secao-base--alternada {
+  background-color: var(--cor-pista-elevada);
+}
+
+.secao-base__kicker {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cor-ouro);
+}
+
+.secao-base__titulo {
+  margin-top: var(--esp-8);
+  font-family: var(--fonte-display);
+  font-size: var(--tam-h2);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+.secao-base__nota {
+  margin-top: var(--esp-8);
+  color: var(--cor-papel-suave);
+  max-width: 52ch;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

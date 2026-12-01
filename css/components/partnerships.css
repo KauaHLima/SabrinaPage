@@ -1,0 +1,275 @@
+/* ==========================================================================
+   Seção: Parcerias (Parte A: Benefícios + Parte B: Cotas e Formatos)
+   ========================================================================== */
+
+.parcerias {
+  padding-block: var(--esp-64) var(--esp-96);
+  background-color: var(--cor-papel);
+  color: var(--cor-pista);
+  scroll-margin-top: calc(var(--altura-cabecalho) + 3px);
+}
+
+.parcerias__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-12);
+  padding-bottom: var(--esp-32);
+  border-bottom: 2px solid var(--cor-pista);
+}
+
+.parcerias__kicker {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cor-pista);
+}
+
+.parcerias__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--tam-h2);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--cor-pista);
+}
+
+/* Parte A: Benefícios numerados */
+.beneficios__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-16);
+  margin-top: var(--esp-32);
+}
+
+.beneficio-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-12);
+  padding: var(--esp-24);
+  background-color: var(--cor-pista);
+  color: var(--cor-papel);
+  border-radius: var(--raio-quadro);
+  border-left: 4px solid var(--cor-ouro);
+}
+
+.beneficio-card__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-12);
+}
+
+.beneficio-card__num {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-ouro);
+  line-height: 1;
+}
+
+.beneficio-card__icone {
+  width: 20px;
+  height: 20px;
+  color: var(--cor-ouro);
+  flex-shrink: 0;
+}
+
+.beneficio-card__titulo {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+}
+
+.beneficio-card__texto {
+  font-size: var(--tam-pequeno);
+  color: var(--cor-papel-suave);
+  line-height: 1.5;
+}
+
+/* Parte B: Formas de parceria */
+.cotas {
+  margin-top: var(--esp-64);
+  padding-top: var(--esp-48);
+  border-top: 2px solid var(--cor-pista);
+}
+
+.cotas__topo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-8);
+  margin-bottom: var(--esp-32);
+}
+
+.cotas__titulo {
+  font-family: var(--fonte-display);
+  font-size: var(--tam-h2);
+  font-weight: 700;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.cotas__subtitulo {
+  max-width: 56ch;
+  color: rgba(12, 13, 16, 0.8);
+}
+
+.cotas__grade {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-16);
+  align-items: stretch;
+}
+
+.cota-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--esp-24);
+  padding: var(--esp-24);
+  background-color: var(--cor-pista);
+  color: var(--cor-papel);
+  border: 1px solid var(--cor-pista);
+  border-radius: var(--raio-quadro);
+}
+
+.cota-card--destaque {
+  border: 2px solid var(--cor-ouro);
+  box-shadow: 0 0 28px rgba(232, 185, 35, 0.22), 0 12px 32px rgba(12, 13, 16, 0.2);
+}
+
+.cota-card__cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-8);
+  padding-bottom: var(--esp-16);
+  border-bottom: 1px solid var(--cor-papel-sutil);
+}
+
+.cota-card__selo {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px var(--esp-8);
+  background-color: var(--cor-ouro);
+  color: var(--cor-pista);
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 2px;
+}
+
+.cota-card__selo--neutro {
+  background-color: transparent;
+  color: var(--cor-papel-suave);
+  border: 1px solid var(--cor-papel-sutil);
+}
+
+.cota-card__nome {
+  font-family: var(--fonte-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.cota-card__valor {
+  font-size: var(--tam-pequeno);
+  color: var(--cor-papel-suave);
+}
+
+.cota-card__bloco {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-8);
+}
+
+.cota-card__rotulo {
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cor-papel-suave);
+}
+
+.cota-card__btn {
+  width: 100%;
+}
+
+/* Cards complementares (Personalizada e Permuta) */
+.cotas__extras {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--esp-16);
+  margin-top: var(--esp-24);
+}
+
+.cota-extra {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--esp-16);
+  padding: var(--esp-24);
+  background-color: var(--cor-papel);
+  border: 2px solid var(--cor-pista);
+  border-radius: var(--raio-quadro);
+}
+
+.cota-extra__titulo {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.cota-extra__desc {
+  margin-top: var(--esp-4);
+  font-size: var(--tam-pequeno);
+  color: rgba(12, 13, 16, 0.8);
+}
+
+.cota-extra__btn {
+  align-self: flex-start;
+  border-color: var(--cor-pista);
+  color: var(--cor-pista);
+}
+
+.cota-extra__btn:hover {
+  background-color: var(--cor-pista);
+  color: var(--cor-ouro);
+  border-color: var(--cor-pista);
+}
+
+@media (min-width: 640px) {
+  .beneficios__grade {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cotas__extras {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .parcerias {
+    padding-block: var(--esp-96) var(--esp-128);
+  }
+
+  .beneficios__grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cotas__grade {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .cota-card--destaque {
+    transform: translateY(-6px);
+  }
+}

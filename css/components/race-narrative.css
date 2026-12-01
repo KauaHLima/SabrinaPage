@@ -1,0 +1,143 @@
+/* ==========================================================================
+   Elemento de Marca: Narrativa de Corrida 800m Atrelada ao Scroll
+   - Desktop largo (>= 1280px): linha vertical fina (2px) a 24px da borda,
+     sem caixa/fundo, rótulos ocultos (aparecem no ativo, hover ou foco)
+   - Abaixo de 1280px: barra horizontal fina (3px) abaixo do header
+   - pointer-events: none no wrapper (apenas pontos clicáveis recebem clique)
+   ========================================================================== */
+
+.raias-svg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.12;
+}
+
+.raias-svg__caminho {
+  fill: none;
+  stroke: var(--cor-ouro);
+  stroke-width: 1;
+}
+
+/* Indicador lateral apenas em desktop largo (>= 1280px) */
+.raia-progresso {
+  display: none;
+}
+
+@media (min-width: 1280px) {
+  .raia-progresso {
+    position: fixed;
+    left: 24px;
+    top: 50%;
+    z-index: 40;
+    display: block;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+
+  .raia-progresso__trilho {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 240px;
+  }
+
+  .raia-progresso__linha {
+    position: absolute;
+    left: 11px;
+    top: 12px;
+    bottom: 12px;
+    width: 2px;
+    background-color: rgba(244, 241, 234, 0.25);
+  }
+
+  .raia-progresso__preenchimento {
+    width: 100%;
+    height: 100%;
+    background-color: var(--cor-ouro);
+    transform: scaleY(0);
+    transform-origin: top center;
+    will-change: transform;
+  }
+
+  .raia-progresso__atleta {
+    position: absolute;
+    left: 7px;
+    top: 12px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--cor-ouro);
+    box-shadow: 0 0 0 3px rgba(232, 185, 35, 0.3);
+    transform: translateY(0);
+    will-change: transform;
+  }
+
+  .raia-progresso__marca {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 24px;
+    min-height: 24px;
+    text-decoration: none;
+    pointer-events: auto;
+  }
+
+  .raia-progresso__ponto {
+    width: 8px;
+    height: 8px;
+    margin-left: 8px;
+    border-radius: 50%;
+    background-color: rgba(244, 241, 234, 0.55);
+    border: 1px solid var(--cor-pista);
+    transition: transform var(--duracao-rapida) var(--ease-entrada),
+      background-color var(--duracao-rapida) var(--ease-entrada);
+  }
+
+  .raia-progresso__marca.ativa .raia-progresso__ponto,
+  .raia-progresso__marca:hover .raia-progresso__ponto,
+  .raia-progresso__marca:focus-visible .raia-progresso__ponto {
+    background-color: var(--cor-ouro);
+    transform: scale(1.35);
+  }
+
+  /* Rótulos ocultos por padrão; aparecem no ponto ativo ou hover/foco */
+  .raia-progresso__rotulo {
+    padding: 2px 6px;
+    border-radius: 2px;
+    background-color: rgba(12, 13, 16, 0.88);
+    color: var(--cor-papel);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity var(--duracao-rapida) var(--ease-entrada),
+      transform var(--duracao-rapida) var(--ease-entrada);
+    pointer-events: none;
+  }
+
+  .raia-progresso:hover .raia-progresso__marca:hover .raia-progresso__rotulo,
+  .raia-progresso:focus-within .raia-progresso__marca:focus-visible .raia-progresso__rotulo,
+  .raia-progresso__marca.atual .raia-progresso__rotulo {
+    opacity: 1;
+    transform: translateX(0);
+    color: var(--cor-ouro);
+  }
+}
+
+/* Destaque na seção Contato quando a atleta cruza os 800m */
+.contato {
+  transition: box-shadow var(--duracao-media) var(--ease-entrada);
+}
+
+.contato--chegada-ativa .formulario {
+  box-shadow: 0 0 0 2px var(--cor-ouro), 0 18px 40px rgba(12, 13, 16, 0.22);
+}

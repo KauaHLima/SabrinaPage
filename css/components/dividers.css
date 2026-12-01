@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Divisores Animados & Faixas Marquee entre Seções
+   ========================================================================== */
+
+.faixa-marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--cor-papel-sutil);
+  border-bottom: 1px solid var(--cor-papel-sutil);
+  background-color: var(--cor-pista);
+  color: var(--cor-ouro);
+  padding-block: var(--esp-12);
+  user-select: none;
+}
+
+.faixa-marquee--clara {
+  background-color: var(--cor-pista-elevada);
+}
+
+.faixa-marquee__trilha {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-corrida 24s linear infinite;
+}
+
+.faixa-marquee--contato {
+  margin-bottom: var(--esp-32);
+  border-color: rgba(232, 185, 35, 0.35);
+  background-color: var(--cor-pista-elevada);
+}
+
+.faixa-marquee__texto {
+  font-family: var(--fonte-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-right: var(--esp-32);
+}
+
+@keyframes marquee-corrida {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faixa-marquee__trilha {
+    animation: none;
+  }
+}

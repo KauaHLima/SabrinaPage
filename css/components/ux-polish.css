@@ -1,0 +1,244 @@
+/* ==========================================================================
+   Acabamento UI/UX: Estados completos, Toast, CTA Mobile Fixo,
+   Voltar ao Topo, Skeleton Blur-Up e Cascata do Menu Mobile
+   ========================================================================== */
+
+/* Estados completos para controles interativos */
+.botao-principal:active,
+.botao-secundario:active,
+.lightbox__btn:active,
+.idioma-seletor__btn:active {
+  transform: scale(0.97);
+}
+
+.botao-principal:disabled,
+.botao-principal[aria-disabled="true"],
+.botao-secundario:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.botao-principal.esta-carregando {
+  pointer-events: none;
+  opacity: 0.85;
+}
+
+.botao-principal.esta-carregando::after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--cor-pista);
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: girar-spinner 0.7s linear infinite;
+}
+
+@keyframes girar-spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Skeleton / transição suave ao carregar imagens */
+.img-suave {
+  background-color: var(--cor-pista-elevada);
+  transition: opacity var(--duracao-media) var(--ease-entrada);
+}
+
+.img-suave.img-carregando {
+  opacity: 0.35;
+}
+
+/* Animação em cascata no menu mobile em tela cheia */
+@media (max-width: 959px) {
+  .cabecalho__nav .cabecalho__link,
+  .cabecalho__nav .cabecalho__cta-topo {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity var(--duracao-rapida) var(--ease-entrada),
+      transform var(--duracao-rapida) var(--ease-entrada),
+      color var(--duracao-rapida) var(--ease-entrada);
+  }
+
+  .cabecalho__nav.esta-aberto .cabecalho__link,
+  .cabecalho__nav.esta-aberto .cabecalho__cta-topo {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .cabecalho__nav.esta-aberto li:nth-child(1) .cabecalho__link { transition-delay: 0.04s; }
+  .cabecalho__nav.esta-aberto li:nth-child(2) .cabecalho__link { transition-delay: 0.08s; }
+  .cabecalho__nav.esta-aberto li:nth-child(3) .cabecalho__link { transition-delay: 0.12s; }
+  .cabecalho__nav.esta-aberto li:nth-child(4) .cabecalho__link { transition-delay: 0.16s; }
+  .cabecalho__nav.esta-aberto li:nth-child(5) .cabecalho__link { transition-delay: 0.2s; }
+  .cabecalho__nav.esta-aberto .cabecalho__cta-topo { transition-delay: 0.24s; }
+}
+
+/* Transição suave ao alternar idioma PT/EN */
+.i18n-trocando main {
+  opacity: 0.6;
+  transition: opacity 0.18s var(--ease-entrada);
+}
+
+/* Botões de copiar e-mail / WhatsApp no contato */
+.botao-copiar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px var(--esp-12);
+  background-color: transparent;
+  color: var(--cor-papel);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-controle);
+  font-size: var(--tam-micro);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color var(--duracao-rapida) var(--ease-entrada),
+    color var(--duracao-rapida) var(--ease-entrada);
+}
+
+.botao-copiar:hover {
+  border-color: var(--cor-ouro);
+  color: var(--cor-ouro);
+}
+
+.botao-copiar svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* Mensagem de status animada no formulário */
+.formulario__status {
+  animation: entrada-status var(--duracao-rapida) var(--ease-entrada);
+}
+
+@keyframes entrada-status {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Toast global (copiado / offline) */
+.toast-aviso {
+  position: fixed;
+  top: calc(var(--altura-cabecalho) + 16px);
+  right: var(--esp-16);
+  z-index: 260;
+  padding: var(--esp-12) var(--esp-16);
+  background-color: var(--cor-pista);
+  color: var(--cor-ouro);
+  border: 1px solid var(--cor-ouro);
+  border-radius: var(--raio-controle);
+  font-size: var(--tam-pequeno);
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(12, 13, 16, 0.35);
+  animation: entrada-status var(--duracao-rapida) var(--ease-entrada);
+}
+
+.toast-aviso[hidden] {
+  display: none;
+}
+
+/* Botão Voltar ao Topo */
+.voltar-topo {
+  position: fixed;
+  right: var(--esp-16);
+  bottom: 76px;
+  z-index: 88;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: var(--cor-pista-elevada);
+  color: var(--cor-papel);
+  border: 1px solid var(--cor-papel-sutil);
+  border-radius: var(--raio-controle);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity var(--duracao-rapida) var(--ease-entrada),
+    transform var(--duracao-rapida) var(--ease-entrada),
+    border-color var(--duracao-rapida) var(--ease-entrada),
+    color var(--duracao-rapida) var(--ease-entrada);
+}
+
+.voltar-topo.visivel {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.voltar-topo:hover {
+  border-color: var(--cor-ouro);
+  color: var(--cor-ouro);
+}
+
+.voltar-topo svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Barra fixa de reforço no mobile após passar o Hero */
+.cta-mobile-fixo {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 89;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-12);
+  padding: var(--esp-12) var(--esp-16);
+  background-color: rgba(12, 13, 16, 0.96);
+  border-top: 1px solid var(--cor-ouro);
+  transform: translateY(100%);
+  transition: transform var(--duracao-rapida) var(--ease-entrada);
+}
+
+.cta-mobile-fixo.visivel {
+  transform: translateY(0);
+}
+
+.cta-mobile-fixo__texto {
+  font-family: var(--fonte-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cor-papel);
+}
+
+.cta-mobile-fixo__btn {
+  min-height: 44px;
+  padding: var(--esp-8) var(--esp-16);
+  flex-shrink: 0;
+}
+
+@media (min-width: 768px) {
+  .cta-mobile-fixo {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .whatsapp-flutuante {
+    bottom: 76px;
+  }
+
+  .voltar-topo {
+    bottom: 136px;
+  }
+}
