@@ -107,6 +107,7 @@ ol {
 @media (min-width: 1280px) {
   .container {
     padding-left: 96px;
+    padding-right: var(--esp-32);
   }
 }
 

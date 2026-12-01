@@ -3,7 +3,7 @@ import { obterEstadoMovimento } from "./motion.js";
 
 /**
  * Sincroniza o indicador de corrida (200m/400m/600m/800m), a barra horizontal
- * e o cronometro do header usando ScrollTrigger (com prioridade menor que os pins).
+ * e o cronometro do header usando as posicoes reais dos ScrollTriggers das secoes.
  */
 export function iniciarNarrativaCorrida() {
   const { prefereMenosMovimento } = obterEstadoMovimento();
@@ -44,6 +44,9 @@ export function iniciarNarrativaCorrida() {
     { id: "contato", indiceSplit: 3, metros: 800, chegada: true }
   ];
 
+  // Triggers dos 4 marcos da raia lateral para mapear o progresso exato entre pontos
+  const splitIds = ["sobre", "resultados", "alcance", "parcerias"];
+  const splitTriggers = [];
   let emChegada = false;
 
   const definirSecaoAtiva = (item) => {
@@ -53,7 +56,6 @@ export function iniciarNarrativaCorrida() {
       secaoContato.classList.toggle("contato--chegada-ativa", emChegada);
     }
 
-    // Sincroniza links do header com a mesma fonte de verdade (ScrollTrigger)
     document.querySelectorAll('.cabecalho__link[href^="#"]').forEach((link) => {
       const alvoId = link.getAttribute("href").slice(1);
       const idMapa = item.id === "galeria" ? "parcerias" : item.id;
@@ -84,12 +86,12 @@ export function iniciarNarrativaCorrida() {
     }
   };
 
-  // Triggers por secao (criados apos os pins, com refreshPriority: -1)
+  // Cria triggers por secao (apos os pins, com refreshPriority: -1)
   ordemSecoes.forEach((item) => {
     const el = document.getElementById(item.id);
     if (!el) return;
 
-    ScrollTrigger.create({
+    const st = ScrollTrigger.create({
       trigger: el,
       start: "top center",
       end: "bottom center",
@@ -97,7 +99,28 @@ export function iniciarNarrativaCorrida() {
       onEnter: () => definirSecaoAtiva(item),
       onEnterBack: () => definirSecaoAtiva(item)
     });
+
+    const idxSplit = splitIds.indexOf(item.id);
+    if (idxSplit !== -1) {
+      splitTriggers[idxSplit] = st;
+    }
   });
+
+  const calcularProgressoRaia = (scrollAtual) => {
+    if (splitTriggers.length < 4) return 0;
+    const pontos = splitTriggers.map((st) => (st ? st.start : 0));
+    if (scrollAtual <= pontos[0]) return 0;
+    if (scrollAtual >= pontos[3]) return 1;
+
+    for (let i = 0; i < 3; i++) {
+      if (scrollAtual >= pontos[i] && scrollAtual <= pontos[i + 1]) {
+        const trecho = Math.max(1, pontos[i + 1] - pontos[i]);
+        const frac = (scrollAtual - pontos[i]) / trecho;
+        return (i + frac) / 3;
+      }
+    }
+    return 0;
+  };
 
   const formatarTempo = (progresso) => {
     const totalCs = Math.round(12286 * Math.max(0, Math.min(progresso, 1)));
@@ -108,7 +131,6 @@ export function iniciarNarrativaCorrida() {
     return `${min}:${seg}.${cs}`;
   };
 
-  // Progresso global da pagina com scrub (barra horizontal, ponto da atleta e cronometro)
   ScrollTrigger.create({
     trigger: document.documentElement,
     start: "top top",
@@ -116,27 +138,28 @@ export function iniciarNarrativaCorrida() {
     scrub: true,
     refreshPriority: -1,
     onUpdate: (self) => {
-      const p = self.progress;
+      const pGlobal = self.progress;
+      const pRaia = calcularProgressoRaia(self.scroll());
+
       if (barraHorizontal) {
-        barraHorizontal.style.transform = `scaleX(${p})`;
+        barraHorizontal.style.transform = `scaleX(${pGlobal})`;
       }
       if (pontoBarra) {
-        pontoBarra.style.left = `${p * 100}%`;
+        pontoBarra.style.left = `${pGlobal * 100}%`;
       }
       if (preenchimento) {
-        preenchimento.style.transform = `scaleY(${p})`;
+        preenchimento.style.transform = `scaleY(${pRaia})`;
       }
       if (atletaPonto && trilho) {
         const alturaUtil = Math.max(0, trilho.clientHeight - 24);
-        atletaPonto.style.transform = `translateY(${alturaUtil * p}px)`;
+        atletaPonto.style.transform = `translateY(${alturaUtil * pRaia}px)`;
       }
       if (tempoEl && !emChegada) {
-        tempoEl.textContent = formatarTempo(p);
+        tempoEl.textContent = formatarTempo(pGlobal);
       }
     }
   });
 
-  // Linhas de raia em SVG
   caminhosSvg.forEach((path) => {
     gsap.to(path, {
       strokeDashoffset: 0,
@@ -151,7 +174,6 @@ export function iniciarNarrativaCorrida() {
     });
   });
 
-  // Checagem inicial caso a pagina abra com hash ou ja rolada no meio
   const sincronizarEstadoInicial = () => {
     const meio = window.innerHeight * 0.5;
     let ativo = ordemSecoes[0];
@@ -164,6 +186,15 @@ export function iniciarNarrativaCorrida() {
       }
     }
     definirSecaoAtiva(ativo);
+
+    const pRaia = calcularProgressoRaia(window.scrollY);
+    if (preenchimento) {
+      preenchimento.style.transform = `scaleY(${pRaia})`;
+    }
+    if (atletaPonto && trilho) {
+      const alturaUtil = Math.max(0, trilho.clientHeight - 24);
+      atletaPonto.style.transform = `translateY(${alturaUtil * pRaia}px)`;
+    }
   };
 
   ScrollTrigger.addEventListener("refresh", sincronizarEstadoInicial);
