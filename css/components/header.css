@@ -206,6 +206,10 @@
     visibility 0s linear var(--duracao-rapida);
 }
 
+.menu-mobile[hidden] {
+  display: none;
+}
+
 .menu-mobile.esta-aberto {
   opacity: 1;
   visibility: visible;

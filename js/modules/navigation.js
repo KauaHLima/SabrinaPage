@@ -15,12 +15,13 @@ export function iniciarNavegacao(lenis) {
 
   const { prefereMenosMovimento } = obterEstadoMovimento();
   let aberto = false;
+  let timerFechar = 0;
 
   const definirEstado = (novoEstado) => {
     if (aberto === novoEstado) return;
     aberto = novoEstado;
+    clearTimeout(timerFechar);
 
-    overlay.classList.toggle("esta-aberto", aberto);
     overlay.setAttribute("aria-hidden", aberto ? "false" : "true");
     botaoMenu.setAttribute("aria-expanded", aberto ? "true" : "false");
 
@@ -33,10 +34,21 @@ export function iniciarNavegacao(lenis) {
 
     document.body.classList.toggle("menu-open", aberto);
     if (aberto) {
+      overlay.hidden = false;
+      requestAnimationFrame(() => {
+        overlay.classList.add("esta-aberto");
+      });
       if (lenis) lenis.stop();
       document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
     } else {
+      overlay.classList.remove("esta-aberto");
+      timerFechar = setTimeout(
+        () => {
+          if (!aberto) overlay.hidden = true;
+        },
+        prefereMenosMovimento ? 0 : 280
+      );
       document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
       if (lenis) lenis.start();
