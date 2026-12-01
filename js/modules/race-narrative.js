@@ -2,8 +2,8 @@ import { CONTEUDO_IDIOMAS } from "../data/athlete-content.js";
 import { obterEstadoMovimento } from "./motion.js";
 
 /**
- * Sincroniza o indicador de corrida (200m/400m/600m/800m), a barra horizontal
- * e o cronometro do header usando as posicoes reais dos ScrollTriggers das secoes.
+ * Sincroniza metro por metro (0m..800m), o cronometro (0:00.00..2:02.86),
+ * a raia lateral (200m/400m/600m/800m) e a barra horizontal com o scroll.
  */
 export function iniciarNarrativaCorrida() {
   const { prefereMenosMovimento } = obterEstadoMovimento();
@@ -35,16 +35,16 @@ export function iniciarNarrativaCorrida() {
   }
 
   const ordemSecoes = [
-    { id: "inicio", indiceSplit: -1, metros: 0 },
-    { id: "sobre", indiceSplit: 0, metros: 200 },
-    { id: "resultados", indiceSplit: 1, metros: 400 },
-    { id: "alcance", indiceSplit: 2, metros: 600 },
-    { id: "parcerias", indiceSplit: 3, metros: 800 },
-    { id: "galeria", indiceSplit: 3, metros: 800 },
-    { id: "contato", indiceSplit: 3, metros: 800, chegada: true }
+    { id: "inicio", indiceSplit: -1 },
+    { id: "sobre", indiceSplit: 0 },
+    { id: "resultados", indiceSplit: 1 },
+    { id: "alcance", indiceSplit: 2 },
+    { id: "parcerias", indiceSplit: 3 },
+    { id: "galeria", indiceSplit: 3 },
+    { id: "contato", indiceSplit: 3, chegada: true }
   ];
 
-  // Triggers dos 4 marcos da raia lateral para mapear o progresso exato entre pontos
+  // Marcos da corrida: 0m (topo), 200m (sobre), 400m (resultados), 600m (alcance), 800m (parcerias)
   const splitIds = ["sobre", "resultados", "alcance", "parcerias"];
   const splitTriggers = [];
   let emChegada = false;
@@ -72,21 +72,8 @@ export function iniciarNarrativaCorrida() {
       m.classList.toggle("ativa", item.indiceSplit >= idx);
       m.classList.toggle("atual", item.indiceSplit === idx);
     });
-
-    if (emChegada && tempoEl) {
-      tempoEl.textContent = "2:02.86";
-    }
-
-    if (parcialEl) {
-      const idioma = document.documentElement.lang || "pt-BR";
-      const textos = CONTEUDO_IDIOMAS[idioma] || CONTEUDO_IDIOMAS["pt-BR"];
-      parcialEl.textContent = emChegada
-        ? textos.corridaChegadaCurta || "800m · Chegada"
-        : `${item.metros}m`;
-    }
   };
 
-  // Cria triggers por secao (apos os pins, com refreshPriority: -1)
   ordemSecoes.forEach((item) => {
     const el = document.getElementById(item.id);
     if (!el) return;
@@ -106,17 +93,25 @@ export function iniciarNarrativaCorrida() {
     }
   });
 
-  const calcularProgressoRaia = (scrollAtual) => {
+  // Retorna progresso continuo da prova (0.0 = 0m no topo -> 1.0 = 800m em Parcerias)
+  const calcularProgressoCorrida = (scrollAtual) => {
     if (splitTriggers.length < 4) return 0;
-    const pontos = splitTriggers.map((st) => (st ? st.start : 0));
-    if (scrollAtual <= pontos[0]) return 0;
-    if (scrollAtual >= pontos[3]) return 1;
+    const pontos = [
+      0,
+      splitTriggers[0] ? splitTriggers[0].start : 0, // 200m (0.25)
+      splitTriggers[1] ? splitTriggers[1].start : 0, // 400m (0.50)
+      splitTriggers[2] ? splitTriggers[2].start : 0, // 600m (0.75)
+      splitTriggers[3] ? splitTriggers[3].start : 0  // 800m (1.00)
+    ];
 
-    for (let i = 0; i < 3; i++) {
+    if (scrollAtual <= pontos[0]) return 0;
+    if (scrollAtual >= pontos[4]) return 1;
+
+    for (let i = 0; i < 4; i++) {
       if (scrollAtual >= pontos[i] && scrollAtual <= pontos[i + 1]) {
         const trecho = Math.max(1, pontos[i + 1] - pontos[i]);
         const frac = (scrollAtual - pontos[i]) / trecho;
-        return (i + frac) / 3;
+        return (i + frac) / 4;
       }
     }
     return 0;
@@ -131,6 +126,40 @@ export function iniciarNarrativaCorrida() {
     return `${min}:${seg}.${cs}`;
   };
 
+  const atualizarCronometroEMetros = (scrollAtual, progressoGlobal) => {
+    const pCorrida = calcularProgressoCorrida(scrollAtual);
+    // Na raia lateral, o 1o ponto (200m) esta em 0% e o 4o ponto (800m) em 100%
+    const pRaia = Math.max(0, Math.min((pCorrida - 0.25) / 0.75, 1));
+
+    if (barraHorizontal) {
+      barraHorizontal.style.transform = `scaleX(${progressoGlobal})`;
+    }
+    if (pontoBarra) {
+      pontoBarra.style.left = `${progressoGlobal * 100}%`;
+    }
+    if (preenchimento) {
+      preenchimento.style.transform = `scaleY(${pRaia})`;
+    }
+    if (atletaPonto && trilho) {
+      const alturaUtil = Math.max(0, trilho.clientHeight - 24);
+      atletaPonto.style.transform = `translateY(${alturaUtil * pRaia}px)`;
+    }
+
+    const metros = Math.round(pCorrida * 800);
+    if (tempoEl) {
+      tempoEl.textContent = emChegada ? "2:02.86" : formatarTempo(pCorrida);
+    }
+    if (parcialEl) {
+      if (emChegada) {
+        const idioma = document.documentElement.lang || "pt-BR";
+        const textos = CONTEUDO_IDIOMAS[idioma] || CONTEUDO_IDIOMAS["pt-BR"];
+        parcialEl.textContent = textos.corridaChegadaCurta || "800m · Chegada";
+      } else {
+        parcialEl.textContent = `${metros}m`;
+      }
+    }
+  };
+
   ScrollTrigger.create({
     trigger: document.documentElement,
     start: "top top",
@@ -138,25 +167,7 @@ export function iniciarNarrativaCorrida() {
     scrub: true,
     refreshPriority: -1,
     onUpdate: (self) => {
-      const pGlobal = self.progress;
-      const pRaia = calcularProgressoRaia(self.scroll());
-
-      if (barraHorizontal) {
-        barraHorizontal.style.transform = `scaleX(${pGlobal})`;
-      }
-      if (pontoBarra) {
-        pontoBarra.style.left = `${pGlobal * 100}%`;
-      }
-      if (preenchimento) {
-        preenchimento.style.transform = `scaleY(${pRaia})`;
-      }
-      if (atletaPonto && trilho) {
-        const alturaUtil = Math.max(0, trilho.clientHeight - 24);
-        atletaPonto.style.transform = `translateY(${alturaUtil * pRaia}px)`;
-      }
-      if (tempoEl && !emChegada) {
-        tempoEl.textContent = formatarTempo(pGlobal);
-      }
+      atualizarCronometroEMetros(self.scroll(), self.progress);
     }
   });
 
@@ -187,14 +198,12 @@ export function iniciarNarrativaCorrida() {
     }
     definirSecaoAtiva(ativo);
 
-    const pRaia = calcularProgressoRaia(window.scrollY);
-    if (preenchimento) {
-      preenchimento.style.transform = `scaleY(${pRaia})`;
-    }
-    if (atletaPonto && trilho) {
-      const alturaUtil = Math.max(0, trilho.clientHeight - 24);
-      atletaPonto.style.transform = `translateY(${alturaUtil * pRaia}px)`;
-    }
+    const maxScroll = Math.max(
+      1,
+      document.documentElement.scrollHeight - window.innerHeight
+    );
+    const pGlobal = Math.max(0, Math.min(window.scrollY / maxScroll, 1));
+    atualizarCronometroEMetros(window.scrollY, pGlobal);
   };
 
   ScrollTrigger.addEventListener("refresh", sincronizarEstadoInicial);
