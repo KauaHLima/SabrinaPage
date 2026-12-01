@@ -56,7 +56,7 @@ export function iniciarNarrativaCorrida() {
       secaoContato.classList.toggle("contato--chegada-ativa", emChegada);
     }
 
-    document.querySelectorAll('.cabecalho__link[href^="#"]').forEach((link) => {
+    document.querySelectorAll('.cabecalho__link[href^="#"], .menu-mobile__link[href^="#"]').forEach((link) => {
       const alvoId = link.getAttribute("href").slice(1);
       const idMapa = item.id === "galeria" ? "parcerias" : item.id;
       const ativo = alvoId === idMapa;

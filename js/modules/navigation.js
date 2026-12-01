@@ -1,41 +1,96 @@
 import { CONTEUDO_IDIOMAS } from "../data/athlete-content.js";
+import { obterEstadoMovimento } from "./motion.js";
 
 /**
- * Controla o menu movel com suporte a teclado (Escape) e fechamento em ancoras.
- * (A barra de progresso e o estado ativo de secao sao sincronizados via ScrollTrigger em race-narrative.js.)
+ * Controla o overlay de menu mobile em tela cheia (filho direto do <body>):
+ * - Trava scroll de fundo (lenis.stop + body overflow hidden) sem pulo
+ * - Adiciona classe body.menu-open para ocultar elementos fixos
+ * - Fecha pelo X, ao tocar em link (com scroll apos 300ms), com ESC e ao redimensionar >= 768px
  */
-export function iniciarNavegacao() {
+export function iniciarNavegacao(lenis) {
   const botaoMenu = document.querySelector("[data-menu-toggle]");
-  const nav = document.querySelector("[data-menu-nav]");
-  if (!botaoMenu || !nav) return;
+  const overlay = document.querySelector("[data-menu-overlay]");
+  const cabecalho = document.querySelector(".cabecalho");
+  if (!botaoMenu || !overlay) return;
 
-  const definirEstado = (aberto) => {
-    nav.classList.toggle("esta-aberto", aberto);
+  const { prefereMenosMovimento } = obterEstadoMovimento();
+  let aberto = false;
+
+  const definirEstado = (novoEstado) => {
+    if (aberto === novoEstado) return;
+    aberto = novoEstado;
+
+    overlay.classList.toggle("esta-aberto", aberto);
+    overlay.setAttribute("aria-hidden", aberto ? "false" : "true");
     botaoMenu.setAttribute("aria-expanded", aberto ? "true" : "false");
+
     const idioma = document.documentElement.lang || "pt-BR";
     const textos = CONTEUDO_IDIOMAS[idioma] || CONTEUDO_IDIOMAS["pt-BR"];
     botaoMenu.setAttribute(
       "aria-label",
       aberto ? textos.menuFecharAria : textos.menuAbrirAria
     );
+
+    document.body.classList.toggle("menu-open", aberto);
+    if (aberto) {
+      if (lenis) lenis.stop();
+      document.documentElement.style.overflow = "hidden";
+      document.body.style.overflow = "hidden";
+    } else {
+      document.documentElement.style.overflow = "";
+      document.body.style.overflow = "";
+      if (lenis) lenis.start();
+    }
   };
 
   botaoMenu.addEventListener("click", () => {
-    const aberto = botaoMenu.getAttribute("aria-expanded") === "true";
     definirEstado(!aberto);
   });
 
-  nav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => definirEstado(false));
+  // Links de ancora dentro do overlay: fecha primeiro e rola apos 300ms
+  overlay.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (evento) => {
+      const id = link.getAttribute("href");
+      const alvo = id && id !== "#" ? document.querySelector(id) : null;
+      if (!alvo) {
+        definirEstado(false);
+        return;
+      }
+
+      evento.preventDefault();
+      evento.stopImmediatePropagation();
+      definirEstado(false);
+
+      const offset = cabecalho ? -(cabecalho.offsetHeight + 8) : -80;
+      setTimeout(() => {
+        if (lenis) {
+          lenis.scrollTo(alvo, { offset, duration: 1.2 });
+        } else {
+          const topo =
+            alvo.getBoundingClientRect().top + window.scrollY + offset;
+          window.scrollTo({
+            top: Math.max(0, topo),
+            behavior: prefereMenosMovimento ? "auto" : "smooth"
+          });
+        }
+      }, 300);
+    });
   });
 
   document.addEventListener("keydown", (evento) => {
-    if (
-      evento.key === "Escape" &&
-      botaoMenu.getAttribute("aria-expanded") === "true"
-    ) {
+    if (evento.key === "Escape" && aberto) {
       definirEstado(false);
       botaoMenu.focus();
     }
   });
+
+  window.addEventListener(
+    "resize",
+    () => {
+      if (aberto && window.innerWidth >= 768) {
+        definirEstado(false);
+      }
+    },
+    { passive: true }
+  );
 }

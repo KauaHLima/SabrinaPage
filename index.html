@@ -252,10 +252,11 @@
             class="cabecalho__menu-btn"
             data-menu-toggle
             aria-expanded="false"
-            aria-controls="menu-principal"
+            aria-controls="menu-mobile-overlay"
             aria-label="Abrir menu de navegação"
           >
             <svg
+              class="icone-abrir"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -268,13 +269,25 @@
               <line x1="3" y1="12" x2="21" y2="12" />
               <line x1="3" y1="18" x2="21" y2="18" />
             </svg>
+            <svg
+              class="icone-fechar"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
           </button>
         </div>
 
         <nav
           id="menu-principal"
           class="cabecalho__nav"
-          data-menu-nav
           aria-label="Navegação principal"
           data-i18n-attr="aria-label:navLabel"
         >
@@ -316,6 +329,77 @@
         </nav>
       </div>
     </header>
+
+    <!-- Menu Mobile Overlay: filho direto do <body>, tela cheia e opaco -->
+    <div
+      id="menu-mobile-overlay"
+      class="menu-mobile"
+      data-menu-overlay
+      aria-hidden="true"
+    >
+      <nav aria-label="Navegação mobile">
+        <ul class="menu-mobile__lista">
+          <li class="menu-mobile__item">
+            <a class="menu-mobile__link" href="#sobre" data-i18n="navSobre">Sobre</a>
+          </li>
+          <li class="menu-mobile__item">
+            <a class="menu-mobile__link" href="#resultados" data-i18n="navResultados">Resultados</a>
+          </li>
+          <li class="menu-mobile__item">
+            <a class="menu-mobile__link" href="#alcance" data-i18n="navAlcance">Alcance</a>
+          </li>
+          <li class="menu-mobile__item">
+            <a class="menu-mobile__link" href="#parcerias" data-i18n="navParcerias">Parcerias</a>
+          </li>
+          <li class="menu-mobile__item">
+            <a class="menu-mobile__link" href="#contato" data-i18n="navContato">Contato</a>
+          </li>
+        </ul>
+
+        <a
+          class="botao-principal menu-mobile__cta"
+          href="#contato"
+          data-i18n="navCta"
+          data-track-evento="clique_quero_ser_patrocinador"
+        >
+          Seja parceiro
+        </a>
+      </nav>
+
+      <div class="menu-mobile__rodape">
+        <div class="idioma-seletor" role="group" aria-label="Idioma">
+          <button
+            type="button"
+            class="idioma-seletor__btn"
+            data-lang-btn="pt-BR"
+            aria-pressed="true"
+          >
+            PT
+          </button>
+          <button
+            type="button"
+            class="idioma-seletor__btn"
+            data-lang-btn="en"
+            aria-pressed="false"
+          >
+            EN
+          </button>
+        </div>
+
+        <div class="menu-mobile__contatos">
+          <a
+            href="https://www.instagram.com/sabrinagabrieli_/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram: @sabrinagabrieli_
+          </a>
+          <a href="mailto:sabrinagabrieli123@gmail.com">
+            sabrinagabrieli123@gmail.com
+          </a>
+        </div>
+      </div>
+    </div>
 
     <!-- Barra horizontal fina colada abaixo do header -->
     <div class="progresso-pista" aria-hidden="true">

@@ -13,8 +13,8 @@ import { iniciarAcabamentoUX } from "./modules/ux-polish.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   iniciarIdioma();
-  iniciarNavegacao();
   const { lenis } = iniciarMovimento();
+  iniciarNavegacao(lenis);
   iniciarAbertura();
   // Cria os ScrollTriggers com pin ANTES dos triggers do indicador
   iniciarCoreografiaSecoes();

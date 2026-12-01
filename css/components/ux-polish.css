@@ -50,31 +50,6 @@
   opacity: 0.35;
 }
 
-/* Animação em cascata no menu mobile em tela cheia */
-@media (max-width: 959px) {
-  .cabecalho__nav .cabecalho__link,
-  .cabecalho__nav .cabecalho__cta-topo {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity var(--duracao-rapida) var(--ease-entrada),
-      transform var(--duracao-rapida) var(--ease-entrada),
-      color var(--duracao-rapida) var(--ease-entrada);
-  }
-
-  .cabecalho__nav.esta-aberto .cabecalho__link,
-  .cabecalho__nav.esta-aberto .cabecalho__cta-topo {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  .cabecalho__nav.esta-aberto li:nth-child(1) .cabecalho__link { transition-delay: 0.04s; }
-  .cabecalho__nav.esta-aberto li:nth-child(2) .cabecalho__link { transition-delay: 0.08s; }
-  .cabecalho__nav.esta-aberto li:nth-child(3) .cabecalho__link { transition-delay: 0.12s; }
-  .cabecalho__nav.esta-aberto li:nth-child(4) .cabecalho__link { transition-delay: 0.16s; }
-  .cabecalho__nav.esta-aberto li:nth-child(5) .cabecalho__link { transition-delay: 0.2s; }
-  .cabecalho__nav.esta-aberto .cabecalho__cta-topo { transition-delay: 0.24s; }
-}
-
 /* Transição suave ao alternar idioma PT/EN */
 .i18n-trocando main {
   opacity: 0.6;

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Componente: Barra de Progresso de Pista & Cabeçalho Minimalista
+   Componente: Barra de Progresso, Cabeçalho & Menu Mobile Tela Cheia
    ========================================================================== */
 
 .progresso-pista {
@@ -11,6 +11,7 @@
   height: 3px;
   background-color: rgba(244, 241, 234, 0.14);
   pointer-events: none;
+  transition: opacity var(--duracao-rapida) var(--ease-entrada);
 }
 
 .progresso-pista__barra {
@@ -46,10 +47,9 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 100;
-  background-color: rgba(12, 13, 16, 0.94);
+  z-index: 200;
+  background-color: rgba(12, 13, 16, 0.96);
   border-bottom: 1px solid var(--cor-papel-sutil);
-  backdrop-filter: blur(8px);
 }
 
 /* Cronômetro discreto no header (visível apenas >= 1024px) */
@@ -131,8 +131,8 @@
   text-transform: uppercase;
   border-radius: 2px;
   cursor: pointer;
-  transition: background-color var(--duracao-curta) var(--curva-padrao),
-    color var(--duracao-curta) var(--curva-padrao);
+  transition: background-color var(--duracao-rapida) var(--ease-entrada),
+    color var(--duracao-rapida) var(--ease-entrada);
 }
 
 .idioma-seletor__btn[aria-pressed="true"] {
@@ -140,7 +140,7 @@
   color: var(--cor-pista);
 }
 
-/* Botão hambúrguer no mobile */
+/* Botão hambúrguer / X no mobile */
 .cabecalho__menu-btn {
   display: inline-flex;
   align-items: center;
@@ -160,57 +160,158 @@
   height: 22px;
 }
 
-/* Gaveta mobile */
+.cabecalho__menu-btn .icone-fechar {
+  display: none;
+}
+
+.cabecalho__menu-btn[aria-expanded="true"] .icone-abrir {
+  display: none;
+}
+
+.cabecalho__menu-btn[aria-expanded="true"] .icone-fechar {
+  display: block;
+}
+
+/* Navegação desktop (oculta no mobile) */
 .cabecalho__nav {
   display: none;
+}
+
+/* ==========================================================================
+   Overlay do Menu Mobile (filho direto do <body>, tela cheia e opaco)
+   ========================================================================== */
+
+.menu-mobile {
   position: fixed;
-  inset: calc(var(--altura-cabecalho) + 3px) 0 0 0;
-  z-index: 95;
+  inset: 0;
+  z-index: 180;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--esp-32) var(--esp-16);
+  padding: calc(var(--altura-cabecalho) + env(safe-area-inset-top, 0px) + var(--esp-24))
+    var(--esp-24)
+    calc(env(safe-area-inset-bottom, 0px) + var(--esp-32));
   background-color: var(--cor-pista);
-  border-top: 1px solid var(--cor-papel-sutil);
+  color: var(--cor-papel);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-12px);
+  transition: opacity var(--duracao-rapida) var(--ease-entrada),
+    transform var(--duracao-rapida) var(--ease-entrada),
+    visibility 0s linear var(--duracao-rapida);
 }
 
-.cabecalho__nav.esta-aberto {
-  display: flex;
+.menu-mobile.esta-aberto {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity var(--duracao-rapida) var(--ease-entrada),
+    transform var(--duracao-rapida) var(--ease-entrada),
+    visibility 0s linear 0s;
 }
 
-.cabecalho__lista {
+.menu-mobile__lista {
   display: flex;
   flex-direction: column;
-  gap: var(--esp-4);
+  gap: 0;
 }
 
-.cabecalho__link {
+.menu-mobile__item {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--duracao-rapida) var(--ease-entrada),
+    transform var(--duracao-rapida) var(--ease-entrada);
+}
+
+.menu-mobile.esta-aberto .menu-mobile__item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.menu-mobile.esta-aberto .menu-mobile__item:nth-child(1) { transition-delay: 0.06s; }
+.menu-mobile.esta-aberto .menu-mobile__item:nth-child(2) { transition-delay: 0.12s; }
+.menu-mobile.esta-aberto .menu-mobile__item:nth-child(3) { transition-delay: 0.18s; }
+.menu-mobile.esta-aberto .menu-mobile__item:nth-child(4) { transition-delay: 0.24s; }
+.menu-mobile.esta-aberto .menu-mobile__item:nth-child(5) { transition-delay: 0.30s; }
+
+.menu-mobile__link {
   display: flex;
   align-items: center;
-  min-height: 48px;
-  padding: var(--esp-8) 0;
+  min-height: 56px;
+  padding-block: var(--esp-8);
   font-family: var(--fonte-display);
-  font-size: 1.75rem;
+  font-size: clamp(28px, 8vw, 40px);
   font-weight: 700;
-  letter-spacing: 0.03em;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--cor-papel-suave);
+  color: var(--cor-papel);
   border-bottom: 1px solid var(--cor-papel-sutil);
-  transition: color var(--duracao-curta) var(--curva-padrao);
 }
 
-.cabecalho__link:hover,
-.cabecalho__link--ativa {
+.menu-mobile__link:hover,
+.menu-mobile__link.cabecalho__link--ativa {
   color: var(--cor-ouro);
 }
 
-.cabecalho__cta-topo {
+.menu-mobile__cta {
   width: 100%;
   margin-top: var(--esp-24);
+  min-height: 52px;
+}
+
+.menu-mobile__rodape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-16);
+  margin-top: var(--esp-32);
+  padding-top: var(--esp-24);
+  border-top: 1px solid var(--cor-papel-sutil);
+}
+
+.menu-mobile__contatos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-8);
+  font-size: var(--tam-pequeno);
+  color: var(--cor-papel-suave);
+}
+
+.menu-mobile__contatos a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--cor-papel);
+}
+
+.menu-mobile__contatos a:hover {
+  color: var(--cor-ouro);
+}
+
+/* Oculta todos os elementos fixos quando o menu mobile está aberto */
+body.menu-open .cta-mobile-fixo,
+body.menu-open .whatsapp-flutuante,
+body.menu-open .voltar-topo,
+body.menu-open .progresso-pista,
+body.menu-open .raia-progresso,
+body.menu-open .header-cronometro,
+body.menu-open .cursor-pista {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
 }
 
 @media (min-width: 960px) {
-  .cabecalho__menu-btn {
+  .cabecalho__menu-btn,
+  .menu-mobile {
     display: none;
   }
 
@@ -223,19 +324,15 @@
   }
 
   .cabecalho__nav {
-    position: static;
-    inset: auto;
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: var(--esp-16);
-    padding: 0;
-    background: transparent;
-    border-top: 0;
     order: 2;
   }
 
   .cabecalho__lista {
+    display: flex;
     flex-direction: row;
     align-items: center;
     gap: var(--esp-16);
@@ -243,14 +340,23 @@
 
   .cabecalho__link {
     position: relative;
+    display: inline-flex;
+    align-items: center;
     min-height: 44px;
     padding: 0;
-    border-bottom: 0;
     font-family: var(--fonte-texto);
     font-size: var(--tam-pequeno);
     font-weight: 500;
     letter-spacing: 0.03em;
+    text-decoration: none;
+    color: var(--cor-papel-suave);
     white-space: nowrap;
+    transition: color var(--duracao-rapida) var(--ease-entrada);
+  }
+
+  .cabecalho__link:hover,
+  .cabecalho__link--ativa {
+    color: var(--cor-ouro);
   }
 
   .cabecalho__link--ativa::after {

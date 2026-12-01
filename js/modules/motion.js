@@ -74,6 +74,7 @@ function configurarAncoras(lenis, prefereMenosMovimento) {
     cabecalho ? -(cabecalho.offsetHeight + 8) : -80;
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    if (link.closest("[data-menu-overlay]")) return;
     link.addEventListener("click", (evento) => {
       const id = link.getAttribute("href");
       if (!id || id === "#") return;
